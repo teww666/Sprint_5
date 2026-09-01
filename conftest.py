@@ -7,7 +7,7 @@ from selenium.webdriver.firefox.service import Service as FirefoxService
 from webdriver_manager.chrome import ChromeDriverManager
 from webdriver_manager.firefox import GeckoDriverManager
 
-from data import BASE_URL, generate_login, generate_name, generate_password
+from generators import generate_login, generate_name, generate_password
 
 
 def pytest_addoption(parser):
@@ -25,6 +25,25 @@ def browser_name(request):
 
 
 @pytest.fixture
+def driver(browser_name):
+    """Создаёт инстанс драйвера перед тестом и закрывает его после теста."""
+    if browser_name == "firefox":
+        options = FirefoxOptions()
+        service = FirefoxService(GeckoDriverManager().install())
+        browser = webdriver.Firefox(service=service, options=options)
+    else:
+        options = ChromeOptions()
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
+        service = ChromeService(ChromeDriverManager().install())
+        browser = webdriver.Chrome(service=service, options=options)
+
+    browser.maximize_window()
+    yield browser
+    browser.quit()
+
+
+@pytest.fixture
 def user_name():
     return generate_name()
 
@@ -37,22 +56,3 @@ def user_login():
 @pytest.fixture
 def user_password():
     return generate_password()
-
-
-def create_driver(browser_name: str = "chrome") -> webdriver.Remote:
-    """Создаёт и возвращает экземпляр WebDriver для указанного браузера."""
-    if browser_name == "firefox":
-        options = FirefoxOptions()
-        service = FirefoxService(GeckoDriverManager().install())
-        return webdriver.Firefox(service=service, options=options)
-
-    options = ChromeOptions()
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
-    service = ChromeService(ChromeDriverManager().install())
-    return webdriver.Chrome(service=service, options=options)
-
-
-def open_main_page(driver):
-    """Открывает главную страницу Stellar Burgers."""
-    driver.get(BASE_URL)

@@ -28,8 +28,17 @@ class MainPageLocators:
     # Раздел «Начинки» в конструкторе
     FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']/..")
 
-    # Активный (выбранный) раздел конструктора
-    ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_type_current')]/span")
+    # Активный (выбранный) таб конструктора
+    ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_tab_type_current')]")
+
+    # Заголовок раздела «Булки»
+    BUNS_HEADER = (By.XPATH, "//h2[text()='Булки']")
+
+    # Заголовок раздела «Соусы»
+    SAUCES_HEADER = (By.XPATH, "//h2[text()='Соусы']")
+
+    # Заголовок раздела «Начинки»
+    FILLINGS_HEADER = (By.XPATH, "//h2[text()='Начинки']")
 
 
 class LoginPageLocators:
